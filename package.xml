@@ -14,8 +14,7 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <build_depend condition="$ROS_DISTRO > 'kilted'">qt6-base-dev</build_depend>
-  <build_depend condition="$ROS_DISTRO &lt;= 'kilted'">qtbase5-dev</build_depend>
+  <build_depend>qt-base-dev</build_depend>
 
   <depend>angles</depend>
   <depend>proj</depend>
