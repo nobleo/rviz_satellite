@@ -15,6 +15,7 @@ limitations under the License. */
 
 #include <angles/angles.h>
 
+#include <GeographicLib/UTMUPS.hpp>
 #include <rcpputils/find_and_replace.hpp>
 #include <string>
 
@@ -107,6 +108,15 @@ Ogre::Vector2 tileOffset(
 {
   auto coord = computeTileCoordinate(point, tile_map_info);
   return Ogre::Vector2(coord.x - floor(coord.x) - 0.5, coord.y - floor(coord.y) - 0.5);
+}
+
+double utmMeridianConvergence(double latitude, double longitude)
+{
+  int zone;
+  bool northp;
+  double x, y, gamma_deg, k;
+  GeographicLib::UTMUPS::Forward(latitude, longitude, zone, northp, x, y, gamma_deg, k);
+  return angles::from_degrees(gamma_deg);
 }
 
 }  // namespace rviz_satellite

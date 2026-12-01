@@ -16,6 +16,9 @@ find_package(rviz_default_plugins REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(angles REQUIRED)
+# Geographiclib installs FindGeographicLib.cmake to this non-standard location
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "/usr/share/cmake/geographiclib/")
+find_package(GeographicLib REQUIRED)
 
 # rviz switched to Qt6: https://github.com/ros2/rviz/pull/1635
 if(rviz_common_VERSION VERSION_GREATER_EQUAL 15.1)
@@ -57,6 +60,7 @@ target_link_libraries(${PROJECT_NAME}
   rviz_common::rviz_common
   rviz_default_plugins::rviz_default_plugins
   ${sensor_msgs_TARGETS}
+  ${GeographicLib_LIBRARIES}
 )
 
 # prevent pluginlib from using boost

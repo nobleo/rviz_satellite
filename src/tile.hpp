@@ -115,6 +115,16 @@ TileCoordinate fromWGS(const sensor_msgs::msg::NavSatFix &, TileMapInformation t
  */
 Ogre::Vector2 tileOffset(const sensor_msgs::msg::NavSatFix &, TileMapInformation tile_map_info);
 
+/**
+ * Compute the UTM meridian convergence (the angle from true north to grid north, positive
+ * clockwise) in radians at the given WGS84 coordinate in degrees.
+ *
+ * Uses the standard UTM zone for the coordinate (including the Norway and Svalbard exceptions)
+ * or UPS in the polar regions, matching GeographicLib::UTMUPS::StandardZone as used by e.g.
+ * robot_localization.
+ */
+double utmMeridianConvergence(double latitude, double longitude);
+
 }  // namespace rviz_satellite
 
 std::ostream & operator<<(std::ostream & os, const rviz_satellite::TileId & tile_id);

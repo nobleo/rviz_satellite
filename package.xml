@@ -17,6 +17,7 @@
   <build_depend>qt-base-dev</build_depend>
 
   <depend>angles</depend>
+  <depend>geographiclib</depend>
   <depend>proj</depend>
   <depend>rclcpp</depend>
   <depend>rcpputils</depend>
