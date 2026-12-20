@@ -72,7 +72,7 @@ if(BUILD_TESTING)
   target_include_directories(test_field PRIVATE src)
 endif()
 
-ament_export_dependencies(rclcpp pluginlib rviz_common rviz_default_plugins sensor_msgs)
+ament_export_dependencies(rclcpp pluginlib rviz_common rviz_default_plugins sensor_msgs angles)
 ament_export_libraries(${PROJECT_NAME})
 ament_export_targets(${PROJECT_NAME} HAS_LIBRARY_TARGET)
 
@@ -95,4 +95,4 @@ install(PROGRAMS demo/publish_demo_data
   DESTINATION lib/${PROJECT_NAME})
 
 pluginlib_export_plugin_description_file(rviz_common plugin_description.xml)
-ament_package()
+ament_package(CONFIG_EXTRAS "rviz_satellite-extras.cmake.in")
